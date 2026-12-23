@@ -1,0 +1,422 @@
+{
+    "header": {
+        "format": "ReqMaker",
+        "formatVersion": 2,
+        "generator": "ReqMaker 1.1.0"
+    },
+    "project": {
+        "name": "Survey UAV",
+        "documentNumber": "EXAMPLE-0001",
+        "version": "1.0",
+        "date": "2026-12-23",
+        "contractNumber": "",
+        "cdrlItem": "",
+        "preparedFor": "Example Customer",
+        "preparedBy": "Example Engineering",
+        "classification": "UNCLASSIFIED",
+        "distribution": "Approved for public release; distribution is unlimited."
+    },
+    "components": [
+        {
+            "code": "UAV",
+            "name": "Survey UAV System",
+            "kind": "system",
+            "parent": "",
+            "description": "A small unmanned aircraft system that photographs an area selected by the operator and returns to its launch point without manual piloting.",
+            "sections": {
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.",
+                "notes": "UAV: Unmanned Aerial Vehicle\nGNSS: Global Navigation Satellite System\nGCS: Ground Control Station"
+            }
+        },
+        {
+            "code": "AIR",
+            "name": "Air Vehicle",
+            "kind": "subsystem",
+            "parent": "UAV",
+            "description": "The aircraft, its avionics and its camera.",
+            "sections": {}
+        },
+        {
+            "code": "FCS",
+            "name": "Flight Control Software",
+            "kind": "csci",
+            "parent": "AIR",
+            "description": "The software that stabilizes, navigates and protects the air vehicle.",
+            "sections": {}
+        },
+        {
+            "code": "GCS",
+            "name": "Ground Control Station",
+            "kind": "subsystem",
+            "parent": "UAV",
+            "description": "The operator's equipment for planning and monitoring a mission.",
+            "sections": {}
+        }
+    ],
+    "requirements": [
+        {
+            "id": "UAV-0001",
+            "component": "UAV",
+            "title": "Operating modes",
+            "text": "The system shall provide the modes Standby, Mission, Return and Emergency.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": []
+        },
+        {
+            "id": "UAV-0002",
+            "component": "UAV",
+            "title": "Automatic survey",
+            "text": "The system shall photograph an operator-defined area of up to 1 km² in a single flight without manual piloting.",
+            "type": "capability",
+            "group": "Aerial survey",
+            "verification": [
+                "demonstration",
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "Customer needs document, 2.1",
+            "parents": []
+        },
+        {
+            "id": "UAV-0003",
+            "component": "UAV",
+            "title": "Position accuracy",
+            "text": "The system shall record the position of each photograph with a horizontal error of 2 m or less (95 %).",
+            "type": "capability",
+            "group": "Aerial survey",
+            "verification": [
+                "test",
+                "analysis"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "Customer needs document, 2.3",
+            "parents": []
+        },
+        {
+            "id": "UAV-0004",
+            "component": "UAV",
+            "title": "Loss of link",
+            "text": "The system shall return the aircraft to its launch point when the control link is lost for more than 5 s.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "An aircraft without a link cannot be monitored by the operator.",
+            "source": "",
+            "parents": []
+        },
+        {
+            "id": "UAV-0005",
+            "component": "UAV",
+            "title": "Wind",
+            "text": "The system shall operate in steady wind of up to 10 m/s.",
+            "type": "environment",
+            "group": "",
+            "verification": [
+                "test",
+                "analysis"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": []
+        },
+        {
+            "id": "UAV-0006",
+            "component": "UAV",
+            "title": "Operator",
+            "text": "The system shall be operable by a single trained operator.",
+            "type": "personnel",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": []
+        },
+        {
+            "id": "AIR-0001",
+            "component": "AIR",
+            "title": "Endurance",
+            "text": "The air vehicle shall fly for at least 35 min with the camera operating.",
+            "type": "capability",
+            "group": "Flight performance",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "UAV-0002"
+            ]
+        },
+        {
+            "id": "AIR-0002",
+            "component": "AIR",
+            "title": "Navigation sensor",
+            "text": "The air vehicle shall measure its horizontal position with an error of 1.5 m or less (95 %).",
+            "type": "capability",
+            "group": "Navigation",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "UAV-0003"
+            ]
+        },
+        {
+            "id": "AIR-0003",
+            "component": "AIR",
+            "title": "Link supervision",
+            "text": "The air vehicle shall detect the loss of the control link within 1 s.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "UAV-0004"
+            ]
+        },
+        {
+            "id": "AIR-0004",
+            "component": "AIR",
+            "title": "Telemetry",
+            "text": "The air vehicle shall transmit position, altitude, battery level and mode to the ground control station at 2 Hz or more.",
+            "type": "externalInterface",
+            "group": "Air-ground link",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "UAV-0002",
+                "UAV-0004"
+            ]
+        },
+        {
+            "id": "FCS-0001",
+            "component": "FCS",
+            "title": "Waypoint following",
+            "text": "The flight control software shall follow the planned route with a cross-track error of 3 m or less in steady wind of up to 10 m/s.",
+            "type": "capability",
+            "group": "Navigation",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "AIR-0001",
+                "UAV-0005"
+            ]
+        },
+        {
+            "id": "FCS-0002",
+            "component": "FCS",
+            "title": "Return on link loss",
+            "text": "The flight control software shall enter the Return mode when no valid command frame has been received for 5 s.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "AIR-0003",
+                "UAV-0004"
+            ]
+        },
+        {
+            "id": "FCS-0003",
+            "component": "FCS",
+            "title": "Processor load",
+            "text": "The flight control software shall use no more than 60 % of the processor time, averaged over any 1 s interval.",
+            "type": "computerUtilization",
+            "group": "",
+            "verification": [
+                "analysis",
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "draft",
+            "rationale": "Leaves margin for growth.",
+            "source": "",
+            "parents": []
+        },
+        {
+            "id": "GCS-0001",
+            "component": "GCS",
+            "title": "Mission planning",
+            "text": "The ground control station shall generate a survey route from an area drawn on a map.",
+            "type": "capability",
+            "group": "Mission planning",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "UAV-0002",
+                "UAV-0006"
+            ]
+        },
+        {
+            "id": "GCS-0002",
+            "component": "GCS",
+            "title": "Link status",
+            "text": "The ground control station shall alert the operator within 2 s of the loss of the control link.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "reviewed",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "UAV-0004"
+            ]
+        }
+    ],
+    "tests": [
+        {
+            "id": "TST-0001",
+            "component": "UAV",
+            "title": "Survey of a reference area",
+            "method": "test",
+            "procedure": "1. Draw a 1 km² area over the test range.\n2. Start the mission.\n3. Compare the photograph positions with the surveyed ground markers.",
+            "expected": "The area is fully covered in one flight; the horizontal error is 2 m or less for 95 % of the photographs.",
+            "requirements": [
+                "UAV-0002",
+                "UAV-0003",
+                "AIR-0001"
+            ],
+            "runs": []
+        },
+        {
+            "id": "TST-0002",
+            "component": "UAV",
+            "title": "Link loss in flight",
+            "method": "test",
+            "procedure": "1. Start a mission.\n2. Switch off the ground transmitter.\n3. Record the reaction time and the flight path.",
+            "expected": "The aircraft returns to the launch point; the reaction starts within 6 s.",
+            "requirements": [
+                "UAV-0004",
+                "AIR-0003"
+            ],
+            "runs": []
+        },
+        {
+            "id": "TST-0003",
+            "component": "FCS",
+            "title": "Link loss in simulation",
+            "method": "test",
+            "procedure": "Stop the command frames in the hardware-in-the-loop simulator.",
+            "expected": "The Return mode is entered 5 s after the last valid frame.",
+            "requirements": [
+                "FCS-0002"
+            ],
+            "runs": [
+                {
+                    "result": "failed",
+                    "when": "2026-12-14T10:20:00+01:00",
+                    "tester": "Example Tester",
+                    "witness": "",
+                    "itemVersion": "FCS 0.8",
+                    "actual": "FCS 0.8: the Return mode was entered after 7.2 s."
+                },
+                {
+                    "result": "passed",
+                    "when": "2026-12-18T09:45:00+01:00",
+                    "tester": "Example Tester",
+                    "witness": "Example Witness",
+                    "itemVersion": "FCS 0.9",
+                    "actual": "FCS 0.9: the Return mode was entered 5.0 s after the last valid frame."
+                }
+            ]
+        },
+        {
+            "id": "TST-0004",
+            "component": "FCS",
+            "title": "Route following in simulated wind",
+            "method": "test",
+            "procedure": "Fly the reference route in the simulator with steady wind of 10 m/s from eight directions.",
+            "expected": "The cross-track error is 3 m or less throughout.",
+            "requirements": [
+                "FCS-0001"
+            ],
+            "runs": [
+                {
+                    "result": "failed",
+                    "when": "2026-12-18T14:10:00+01:00",
+                    "tester": "Example Tester",
+                    "witness": "",
+                    "itemVersion": "FCS 0.9",
+                    "actual": "FCS 0.9: the cross-track error reached 3.4 m with wind from the side."
+                }
+            ]
+        },
+        {
+            "id": "TST-0005",
+            "component": "GCS",
+            "title": "Link alarm",
+            "method": "test",
+            "procedure": "Interrupt the telemetry stream.",
+            "expected": "The alarm is shown within 2 s.",
+            "requirements": [
+                "GCS-0002"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-21T11:05:00+01:00",
+                    "tester": "Example Tester",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "The alarm was shown after 1.1 s."
+                }
+            ]
+        }
+    ]
+}
