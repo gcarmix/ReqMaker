@@ -1,0 +1,2764 @@
+{
+    "header": {
+        "format": "ReqMaker",
+        "formatVersion": 2,
+        "generator": "ReqMaker 1.0.0"
+    },
+    "project": {
+        "name": "Mobile Water Purification Unit",
+        "documentNumber": "HYD-WPU-001",
+        "version": "1.0",
+        "date": "2026-12-23",
+        "contractNumber": "EX-2026-0147",
+        "cdrlItem": "A003",
+        "preparedFor": "Example Relief Agency\nProcurement Department",
+        "preparedBy": "Example Hydro Systems\nSystems Engineering",
+        "classification": "UNCLASSIFIED",
+        "distribution": "Fictional example for the demonstration of ReqMaker."
+    },
+    "components": [
+        {
+            "code": "WPU",
+            "name": "Mobile Water Purification Unit",
+            "kind": "system",
+            "parent": "",
+            "description": "A transportable unit that produces drinking water from rivers, lakes and wells for camps and disaster relief.",
+            "sections": {
+                "overview": "The Mobile Water Purification Unit (WPU) produces drinking water from rivers, lakes and wells where no supply network is available, for example in camps and during disaster relief. It is carried to the site in units, set up by two persons and operated by one.\nThe unit consists of three subsystems: the Water Treatment Subsystem (TRT) filters and disinfects the water; the Power Unit (PWR) distributes the electrical supply; the Control Subsystem (CTL) controls the process and supervises the water quality.\nDevelopment started in 2026 to replace manually operated units. The sponsor and acquirer is the Example Relief Agency, the developer is Example Hydro Systems, and the units will be maintained by the regional depots of the agency.",
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.\nHYD-ORD-007, Operational Requirements Document for the Mobile Water Purification Unit, version 2.1, 3 February 2026.\nWorld Health Organization, Guidelines for drinking-water quality, fourth edition.\nIEC 60529, Degrees of protection provided by enclosures (IP Code).\nIEC 60204-1, Safety of machinery - Electrical equipment of machines - Part 1: General requirements.",
+                "states": "The unit is always in exactly one of the following modes:\na. Off: no power is applied.\nb. Standby: the unit is powered and ready; pumps are stopped and the outlet valve is closed.\nc. Production: raw water is treated and delivered.\nd. Backwash: the filters are cleaned with treated water; no water is delivered.\ne. Maintenance: single components can be operated by a Maintainer; no water is delivered.\nf. Emergency Stop: all pumps are without power and the outlet valve is closed.\nUnless stated otherwise, the capability requirements apply to the mode Production and the safety requirements to all modes.",
+                "capability": "The following paragraphs specify what the unit must do. Values apply at a raw water temperature between 2 °C and 30 °C.",
+                "externalInterface": "The unit has three external interfaces. Treated water is delivered through a tap set that is outside the scope of this specification.",
+                "internalInterface": "The interfaces between the subsystems are defined by the design, except for the following requirement.",
+                "internalData": "The content and format of the records are defined in the specifications of the software.",
+                "safety": "The hazard analysis HYD-HAZ-003 identified two hazards that the unit itself must control: the distribution of unsafe water, and injury by pumps or electric current.",
+                "environment": "The unit is used outdoors under a roof or tent. It is not intended for use in rain without cover.",
+                "quality": "Availability is calculated from the failure rates of the components and a repair time of 4 h.",
+                "personnel": "Operators have completed a course of two days. No technical education is assumed.",
+                "precedence": "If requirements conflict, the requirements for safe water (criticality \"Critical\") take precedence over all others, and in particular over the production rate.",
+                "notes": "Chlorine set point: the free chlorine concentration that the control subsystem tries to maintain at the outlet.\nTurbidity: cloudiness of water caused by suspended particles, measured in NTU.\n\nAbbreviations:\nCTL: Control Subsystem\nNTU: Nephelometric Turbidity Unit\nPWR: Power Unit\nTRT: Water Treatment Subsystem\nUSB: Universal Serial Bus\nWPU: Mobile Water Purification Unit",
+                "appendix": "Appendix A.1, Typical raw water. The production rate was derived from these cases:\na. Well: turbidity below 5 NTU, temperature 8 °C to 14 °C.\nb. Lake: turbidity 5 NTU to 30 NTU, temperature 2 °C to 25 °C.\nc. River after rain: turbidity 30 NTU to 100 NTU, temperature 2 °C to 20 °C.",
+                "atr.assessment": "The core functions of the unit work as specified. The unit is not yet ready for acceptance: the climate test failed at the upper temperature limit, the production test in the field is still open, and the test of the enclosure could not be carried out because the test facility was not available. The corrections have been agreed with the design team and the tests will be repeated in January 2027.",
+                "atr.environment": "The functional tests were performed in the workshop with a prepared mixture of tap water and clay (100 NTU ± 5 NTU) in place of river water. The mixture contains no organic matter. The effect on the chlorine demand is therefore not covered and will be examined in the field test.",
+                "atr.recommendations": "a. Add a second cabinet fan and repeat the climate test.\nb. Mark the drain valves more clearly; the test crew overlooked one of them at first.\nc. Consider a shorter recording interval during backwash.",
+                "atr.notes": "All persons, organizations and results in this example are fictional.\nNTU: Nephelometric Turbidity Unit"
+            }
+        },
+        {
+            "code": "TRT",
+            "name": "Water Treatment Subsystem",
+            "kind": "subsystem",
+            "parent": "WPU",
+            "description": "Filters and disinfects the raw water.",
+            "sections": {
+                "overview": "The Mobile Water Purification Unit (WPU) produces drinking water from rivers, lakes and wells where no supply network is available, for example in camps and during disaster relief. It is carried to the site in units, set up by two persons and operated by one.\nThe Water Treatment Subsystem draws in the raw water, filters it in two stages, adds chlorine and delivers it through the outlet valve. It contains the pumps, filters, dosing pump, valves and sensors of the unit.",
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.\nHYD-ORD-007, Operational Requirements Document for the Mobile Water Purification Unit, version 2.1, 3 February 2026.\nWorld Health Organization, Guidelines for drinking-water quality, fourth edition.",
+                "states": "The subsystem has no modes of its own. Its pumps and valves follow the commands of the Control Subsystem. Only the behaviour without a command is specified here.",
+                "capability": "Unless stated otherwise, the requirements apply at the rated flow of 2000 L/h.",
+                "externalInterface": "The subsystem is connected to the raw water source and to the Control Subsystem.",
+                "safety": "The outlet valve is the last barrier against the delivery of unsafe water.",
+                "notes": "Backwash: cleaning of a filter by reversing the direction of flow.\nNTU: Nephelometric Turbidity Unit",
+                "appendix": "This specification has no appendixes.",
+                "internalInterface": "All internal interfaces are left to the design.",
+                "internalData": "All decisions about internal data are left to the design.",
+                "adaptation": "The Water Treatment Subsystem needs no adaptation to the site.",
+                "security": "No security or privacy requirements apply to the Water Treatment Subsystem; it stores no data and has no user accounts.",
+                "computerHardware": "The Water Treatment Subsystem imposes no requirements on computer hardware.",
+                "computerUtilization": "The Water Treatment Subsystem imposes no limits on the use of computer hardware.",
+                "computerSoftware": "The Water Treatment Subsystem imposes no requirements on other software.",
+                "computerCommunications": "The Water Treatment Subsystem imposes no requirements on computer communications beyond its external interfaces.",
+                "personnel": "No personnel-related requirements apply to the Water Treatment Subsystem beyond those of the system.",
+                "training": "No training-related requirements apply to the Water Treatment Subsystem.",
+                "other": "There are no other requirements for the Water Treatment Subsystem.",
+                "packaging": "The Water Treatment Subsystem is delivered as part of the complete unit and has no packaging requirements of its own."
+            }
+        },
+        {
+            "code": "PWR",
+            "name": "Power Unit",
+            "kind": "hwci",
+            "parent": "WPU",
+            "description": "Distributes and protects the electrical supply of the unit.",
+            "sections": {
+                "overview": "The Mobile Water Purification Unit (WPU) produces drinking water from rivers, lakes and wells where no supply network is available, for example in camps and during disaster relief. It is carried to the site in units, set up by two persons and operated by one.\nThe Power Unit is a hardware configuration item. It connects the unit to a generator or a supply network, protects persons and equipment, and supplies the other subsystems.",
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.\nHYD-ORD-007, Operational Requirements Document for the Mobile Water Purification Unit, version 2.1, 3 February 2026.\nIEC 60309, Plugs, fixed or portable socket-outlets and appliance inlets for industrial purposes.\nIEC 60529, Degrees of protection provided by enclosures (IP Code).\nIEC 60204-1, Safety of machinery - Electrical equipment of machines - Part 1: General requirements.",
+                "states": "The Power Unit is either on or off. When the external supply is lost, it supplies only the Control Subsystem from its battery. No further modes are required.",
+                "safety": "The protective functions of the Power Unit are built from electromechanical components and do not depend on software.",
+                "notes": "Residual current: the part of the supply current that does not return through the neutral conductor, for example because it flows through a person.",
+                "appendix": "This specification has no appendixes.",
+                "internalData": "All decisions about internal data are left to the design.",
+                "adaptation": "The Power Unit needs no adaptation to the site.",
+                "security": "No security or privacy requirements apply to the Power Unit; it stores no data and has no user accounts.",
+                "computerHardware": "The Power Unit imposes no requirements on computer hardware.",
+                "computerUtilization": "The Power Unit imposes no limits on the use of computer hardware.",
+                "computerSoftware": "The Power Unit imposes no requirements on other software.",
+                "computerCommunications": "The Power Unit imposes no requirements on computer communications beyond its external interfaces.",
+                "quality": "No quantitative quality factors are specified for the Power Unit. Its contribution to the availability of the system is determined by analysis at system level.",
+                "design": "The design of the Power Unit is not constrained beyond the other requirements of this specification.",
+                "personnel": "No personnel-related requirements apply to the Power Unit beyond those of the system.",
+                "training": "No training-related requirements apply to the Power Unit.",
+                "logistics": "The Power Unit is maintained by replacement of complete assemblies. No further logistics requirements apply.",
+                "other": "There are no other requirements for the Power Unit."
+            }
+        },
+        {
+            "code": "CTL",
+            "name": "Control Subsystem",
+            "kind": "subsystem",
+            "parent": "WPU",
+            "description": "Controls the process, supervises the water quality and is operated from a touch panel.",
+            "sections": {
+                "overview": "The Mobile Water Purification Unit (WPU) produces drinking water from rivers, lakes and wells where no supply network is available, for example in camps and during disaster relief. It is carried to the site in units, set up by two persons and operated by one.\nThe Control Subsystem consists of an industrial controller with a touch panel and two software items: the Process Control Software (PCS) and the Operator Interface Software (OIS).",
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.\nHYD-ORD-007, Operational Requirements Document for the Mobile Water Purification Unit, version 2.1, 3 February 2026.\nHYD-HAZ-003, Hazard Analysis for the Mobile Water Purification Unit, version 1.2, 20 May 2026.",
+                "states": "The Control Subsystem implements the modes defined in paragraph 3.1 of the system specification. The mode Off is the absence of power and needs no control function.",
+                "capability": "The requirements apply in the modes Standby, Production, Backwash and Maintenance.",
+                "externalInterface": "The interfaces to the Power Unit consist of the 24 V supply and the status of the emergency stop circuit.",
+                "safety": "The reaction time of the system of 5 s is divided as follows: 1 s for the Control Subsystem, 2 s for the outlet valve and 2 s as reserve.",
+                "security": "The unit is not connected to any public network. The main threat is a change of settings by unauthorized or untrained persons on site.",
+                "notes": "CSCI: Computer Software Configuration Item\nOIS: Operator Interface Software\nPCS: Process Control Software",
+                "appendix": "This specification has no appendixes.",
+                "internalInterface": "All internal interfaces are left to the design.",
+                "internalData": "All decisions about internal data are left to the design.",
+                "environment": "The Control Subsystem is installed in the closed cabinet of the unit. The environment inside the cabinet is covered by the requirements for the controller in paragraph 3.10.1.",
+                "design": "The design of the Control Subsystem is not constrained beyond the other requirements of this specification.",
+                "logistics": "The Control Subsystem is maintained by replacement of complete assemblies. No further logistics requirements apply.",
+                "packaging": "The Control Subsystem is delivered as part of the complete unit and has no packaging requirements of its own."
+            }
+        },
+        {
+            "code": "PCS",
+            "name": "Process Control Software",
+            "kind": "csci",
+            "parent": "CTL",
+            "description": "Controls the pumps, valves and dosing, supervises the water quality and records the process values.",
+            "sections": {
+                "overview": "The Mobile Water Purification Unit (WPU) produces drinking water from rivers, lakes and wells where no supply network is available, for example in camps and during disaster relief. It is carried to the site in units, set up by two persons and operated by one.\nThe Process Control Software runs on the controller of the Control Subsystem. It reads the sensors, controls the pumps, valves and chlorine dosing, reacts to unsafe conditions and records the process values.",
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.\nHYD-ORD-007, Operational Requirements Document for the Mobile Water Purification Unit, version 2.1, 3 February 2026.\nHYD-HAZ-003, Hazard Analysis for the Mobile Water Purification Unit, version 1.2, 20 May 2026.\nHYD-SVD-021, Software Version Description for the Process Control Software.",
+                "states": "The software implements the modes of the Control Subsystem. The permitted transitions are:\nStandby to Production: start command\nStandby to Maintenance: command of a Maintainer\nProduction to Backwash: pressure drop above its limit\nProduction to Standby: stop command or unsafe water\nBackwash to Production: backwash completed\nMaintenance to Standby: command of a Maintainer\nAny mode to Emergency Stop: emergency stop circuit open\nEmergency Stop to Standby: circuit closed and reset by the operator",
+                "capability": "Each of the following paragraphs specifies one capability. The control cycle of the software is 100 ms.",
+                "externalInterface": "The software has interfaces to the sensors and to the Operator Interface Software. The byte-level format of the process data link is defined in the design.",
+                "internalInterface": "All other internal interfaces are left to the design.",
+                "internalData": "The physical organization of the stored records is left to the design.",
+                "safety": "The software takes part in the control of the hazard \"distribution of unsafe water\". The emergency stop does not depend on it.",
+                "security": "Users are authenticated by the Operator Interface Software. The Process Control Software checks the role of each session itself.",
+                "notes": "Control cycle: one pass of reading the inputs, computing and writing the outputs.\nProcess image: the common table that holds the current value and validity of all inputs and outputs.\nSafe state: all pumps stopped, dosing stopped and outlet valve closed.",
+                "appendix": "Appendix A.1, Parameters and permitted ranges:\nChlorine set point: 0.5 mg/L to 1.0 mg/L, default 0.7 mg/L\nUpper turbidity limit: 0.3 NTU to 1.0 NTU, default 0.8 NTU\nBackwash pressure drop: 0.5 bar to 1.0 bar, default 0.8 bar",
+                "computerHardware": "The Process Control Software uses the controller specified for the Control Subsystem and imposes no further requirements on computer hardware.",
+                "computerCommunications": "All communication takes place within the controller. No further requirements apply.",
+                "personnel": "No personnel-related requirements apply to the Process Control Software; it has no user interface.",
+                "logistics": "New versions of the Process Control Software are installed by the depots from a USB memory device. No further logistics requirements apply.",
+                "other": "There are no other requirements for the Process Control Software.",
+                "packaging": "The Process Control Software is delivered installed on the controller, together with an installation medium labelled with name, version and date."
+            }
+        },
+        {
+            "code": "OIS",
+            "name": "Operator Interface Software",
+            "kind": "csci",
+            "parent": "CTL",
+            "description": "Displays the process on the touch panel and takes the commands of the operator.",
+            "sections": {
+                "overview": "The Mobile Water Purification Unit (WPU) produces drinking water from rivers, lakes and wells where no supply network is available, for example in camps and during disaster relief. It is carried to the site in units, set up by two persons and operated by one.\nThe Operator Interface Software runs on the controller of the Control Subsystem. It shows the state of the process on the touch panel, takes the commands of the operator and exports the records.",
+                "referenced": "MIL-STD-498, Software Development and Documentation, 5 December 1994.\nHYD-ORD-007, Operational Requirements Document for the Mobile Water Purification Unit, version 2.1, 3 February 2026.\nHYD-SVD-022, Software Version Description for the Operator Interface Software.",
+                "states": "The software has no modes of its own. It displays the mode reported by the Process Control Software and offers only the commands that are permitted in that mode.",
+                "capability": "Each of the following paragraphs specifies one capability. All functions are available in every language that is installed.",
+                "externalInterface": "The software has interfaces to the USB memory device and to the Process Control Software. The user interface is specified by the capability requirements.",
+                "internalData": "The physical organization of the audit trail is left to the design.",
+                "security": "Passwords are stored only as salted hashes, as prescribed by the security guideline of the developer.",
+                "personnel": "Operators often wear gloves and may work in poor light.",
+                "notes": "Audit trail: the chronological list of all commands and changes made by users.",
+                "appendix": "Appendix A.1, Main screens:\na. Overview: mode, process values, Start and Stop.\nb. Alarms: active and past alarms.\nc. Records: diagrams and export.\nd. Settings: parameters, language and users.",
+                "internalInterface": "All internal interfaces are left to the design.",
+                "adaptation": "The Operator Interface Software is adapted only through the choice of language and user accounts.",
+                "safety": "The Operator Interface Software has no safety function of its own. Unsafe conditions are controlled by the Process Control Software and the Power Unit.",
+                "computerHardware": "The Operator Interface Software uses the controller specified for the Control Subsystem and imposes no further requirements on computer hardware.",
+                "computerSoftware": "The Operator Interface Software uses the operating system specified for the Control Subsystem. The components used are listed in its Software Version Description.",
+                "computerCommunications": "All communication takes place within the controller. No further requirements apply.",
+                "design": "The design and the programming language of the Operator Interface Software are left to the developer.",
+                "logistics": "New versions of the Operator Interface Software are installed by the depots from a USB memory device. No further logistics requirements apply.",
+                "packaging": "The Operator Interface Software is delivered installed on the controller, together with an installation medium labelled with name, version and date."
+            }
+        }
+    ],
+    "requirements": [
+        {
+            "id": "WPU-0001",
+            "component": "WPU",
+            "title": "Operating modes",
+            "text": "The system shall provide the modes Off, Standby, Production, Backwash, Maintenance and Emergency Stop.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0002",
+            "component": "WPU",
+            "title": "Mode indication",
+            "text": "The system shall indicate the current mode to the operator at all times while it is powered.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0003",
+            "component": "WPU",
+            "title": "Production rate",
+            "text": "The system shall produce at least 2000 L/h of drinking water from raw water with a turbidity of up to 100 NTU.",
+            "type": "capability",
+            "group": "Water production",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "Supplies about 130 people for one day in one hour, at 15 L per person.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0004",
+            "component": "WPU",
+            "title": "Outlet turbidity",
+            "text": "The system shall deliver water with a turbidity of 1 NTU or less.",
+            "type": "capability",
+            "group": "Water production",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "Higher turbidity makes disinfection unreliable.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0005",
+            "component": "WPU",
+            "title": "Residual chlorine",
+            "text": "The system shall deliver water with a free chlorine concentration between 0.5 mg/L and 1.0 mg/L.",
+            "type": "capability",
+            "group": "Water production",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "Protects the water during storage and distribution.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0006",
+            "component": "WPU",
+            "title": "Unattended production",
+            "text": "The system shall start, sustain and stop production without operator action other than the start and stop commands.",
+            "type": "capability",
+            "group": "Automatic operation",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0007",
+            "component": "WPU",
+            "title": "Automatic backwash",
+            "text": "The system shall clean its filters automatically when the pressure drop across them exceeds 0.8 bar.",
+            "type": "capability",
+            "group": "Automatic operation",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0008",
+            "component": "WPU",
+            "title": "Process records",
+            "text": "The system shall record flow, turbidity, free chlorine and pressure at least once per minute and keep the records for at least 90 days.",
+            "type": "capability",
+            "group": "Monitoring and records",
+            "verification": [
+                "test",
+                "analysis"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "The health authority requires evidence of water quality.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0009",
+            "component": "WPU",
+            "title": "Inlet connection",
+            "text": "The system shall accept raw water through a 2-inch cam-and-groove coupling at a pressure between 0 bar and 3 bar.",
+            "type": "externalInterface",
+            "group": "Raw water inlet",
+            "verification": [
+                "inspection",
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0010",
+            "component": "WPU",
+            "title": "Supply characteristics",
+            "text": "The system shall operate from a single-phase supply of 230 V ± 10 % at 50 Hz and draw no more than 5 kW.",
+            "type": "externalInterface",
+            "group": "External power supply",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "Matches the field generators in service.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0011",
+            "component": "WPU",
+            "title": "Export of records",
+            "text": "The system shall export its process records to a USB memory device as comma-separated text.",
+            "type": "externalInterface",
+            "group": "Data export",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0012",
+            "component": "WPU",
+            "title": "Connections between subsystems",
+            "text": "The system shall use keyed connectors between its subsystems that cannot be joined incorrectly.",
+            "type": "internalInterface",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "Units are assembled in the field, often at night.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0013",
+            "component": "WPU",
+            "title": "Time stamps",
+            "text": "The system shall mark every record with the Coordinated Universal Time to a resolution of 1 s.",
+            "type": "internalData",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0014",
+            "component": "WPU",
+            "title": "Site settings",
+            "text": "The system shall allow the chlorine set point and the alarm limits to be adapted to the site without modifying software.",
+            "type": "adaptation",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0015",
+            "component": "WPU",
+            "title": "Unsafe water",
+            "text": "The system shall stop the delivery of water within 5 s when its turbidity or free chlorine concentration is outside the specified limits.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "Prevents the distribution of water that could cause illness.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0016",
+            "component": "WPU",
+            "title": "Emergency stop",
+            "text": "The system shall remove power from all pumps within 1 s of the actuation of an emergency stop control.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0017",
+            "component": "WPU",
+            "title": "Protected settings",
+            "text": "The system shall allow only authenticated and authorized users to change its settings.",
+            "type": "security",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "A wrong set point could make the water unsafe.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0018",
+            "component": "WPU",
+            "title": "Climate",
+            "text": "The system shall operate at ambient temperatures between 0 °C and 45 °C and at a relative humidity of up to 95 %.",
+            "type": "environment",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0019",
+            "component": "WPU",
+            "title": "Industrial controller",
+            "text": "The system shall use a controller rated for operation from 24 V DC at ambient temperatures between -10 °C and 60 °C.",
+            "type": "computerHardware",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "Allows for heating inside the closed cabinet.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0020",
+            "component": "WPU",
+            "title": "Processor reserve",
+            "text": "The system shall use no more than 50 % of the processor time of its controller, averaged over any period of 10 s.",
+            "type": "computerUtilization",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "Leaves room for future functions.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0021",
+            "component": "WPU",
+            "title": "Maintained operating system",
+            "text": "The system shall use an operating system with at least five years of security maintenance remaining at delivery.",
+            "type": "computerSoftware",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0022",
+            "component": "WPU",
+            "title": "Wired communication",
+            "text": "The system shall exchange data between its computers over wired Ethernet and contain no wireless transmitter.",
+            "type": "computerCommunications",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "Radio emissions are not allowed at some sites.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0023",
+            "component": "WPU",
+            "title": "Availability",
+            "text": "The system shall have an operational availability of at least 98 % over any period of 30 days.",
+            "type": "quality",
+            "group": "",
+            "verification": [
+                "analysis"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0024",
+            "component": "WPU",
+            "title": "Materials in contact with water",
+            "text": "The system shall use only materials approved for contact with drinking water in all parts that touch the treated water.",
+            "type": "design",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0025",
+            "component": "WPU",
+            "title": "Crew",
+            "text": "The system shall be set up by two persons within 60 min and operated by one person.",
+            "type": "personnel",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0026",
+            "component": "WPU",
+            "title": "Training function",
+            "text": "The system shall provide a training function that simulates production without operating pumps or valves.",
+            "type": "training",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "Operators can train without a water source.",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0027",
+            "component": "WPU",
+            "title": "Filter replacement",
+            "text": "The system shall allow the replacement of a filter cartridge within 15 min without special tools.",
+            "type": "logistics",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0028",
+            "component": "WPU",
+            "title": "Languages",
+            "text": "The system shall present its operating texts in English and in one further language chosen at delivery.",
+            "type": "other",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "WPU-0029",
+            "component": "WPU",
+            "title": "Transport",
+            "text": "The system shall be delivered in units that two persons can carry with the handles provided.",
+            "type": "packaging",
+            "group": "",
+            "verification": [
+                "demonstration",
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "Operational Requirements Document, section 4",
+            "parents": []
+        },
+        {
+            "id": "TRT-0001",
+            "component": "TRT",
+            "title": "Position without power",
+            "text": "The treatment subsystem shall close the outlet valve when its control signal or its power is absent.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0015",
+                "WPU-0001"
+            ]
+        },
+        {
+            "id": "TRT-0002",
+            "component": "TRT",
+            "title": "Filter capacity",
+            "text": "The treatment subsystem shall filter at least 2000 L/h of raw water with a turbidity of up to 100 NTU.",
+            "type": "capability",
+            "group": "Filtration",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0003"
+            ]
+        },
+        {
+            "id": "TRT-0003",
+            "component": "TRT",
+            "title": "Filter performance",
+            "text": "The treatment subsystem shall reduce the turbidity of the water to 0.5 NTU or less.",
+            "type": "capability",
+            "group": "Filtration",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "Leaves a margin to the system limit of 1 NTU.",
+            "source": "",
+            "parents": [
+                "WPU-0004"
+            ]
+        },
+        {
+            "id": "TRT-0004",
+            "component": "TRT",
+            "title": "Chlorine dosing",
+            "text": "The treatment subsystem shall add between 0 mg/L and 2 mg/L of free chlorine with an error of 0.05 mg/L or less.",
+            "type": "capability",
+            "group": "Disinfection",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0005"
+            ]
+        },
+        {
+            "id": "TRT-0005",
+            "component": "TRT",
+            "title": "Backwash duration",
+            "text": "The treatment subsystem shall complete a backwash within 5 min using treated water.",
+            "type": "capability",
+            "group": "Backwash",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0007"
+            ]
+        },
+        {
+            "id": "TRT-0006",
+            "component": "TRT",
+            "title": "Coupling",
+            "text": "The treatment subsystem shall provide a 2-inch male cam-and-groove coupling with a strainer of 1 mm or finer.",
+            "type": "externalInterface",
+            "group": "Raw water inlet",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0009"
+            ]
+        },
+        {
+            "id": "TRT-0007",
+            "component": "TRT",
+            "title": "Sensor signals",
+            "text": "The treatment subsystem shall provide its flow, turbidity, chlorine and pressure measurements as 4 mA to 20 mA signals.",
+            "type": "externalInterface",
+            "group": "Control interface",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0012",
+                "WPU-0008"
+            ]
+        },
+        {
+            "id": "TRT-0008",
+            "component": "TRT",
+            "title": "Outlet valve",
+            "text": "The treatment subsystem shall close the outlet valve within 2 s of the command.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0015"
+            ]
+        },
+        {
+            "id": "TRT-0009",
+            "component": "TRT",
+            "title": "Protection from frost",
+            "text": "The treatment subsystem shall drain completely by gravity within 10 min when its drain valves are open.",
+            "type": "environment",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "Residual water would damage the unit in storage.",
+            "source": "",
+            "parents": [
+                "WPU-0018"
+            ]
+        },
+        {
+            "id": "TRT-0010",
+            "component": "TRT",
+            "title": "Turbidity measurement",
+            "text": "The treatment subsystem shall measure the turbidity with an error of 0.1 NTU or less in the range from 0 NTU to 2 NTU.",
+            "type": "quality",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0004",
+                "WPU-0015"
+            ]
+        },
+        {
+            "id": "TRT-0011",
+            "component": "TRT",
+            "title": "Approved materials",
+            "text": "The treatment subsystem shall use stainless steel, polyethylene or other materials with a drinking water certificate in all parts that touch the treated water.",
+            "type": "design",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0024"
+            ]
+        },
+        {
+            "id": "TRT-0012",
+            "component": "TRT",
+            "title": "Access to filters",
+            "text": "The treatment subsystem shall allow a filter cartridge to be removed and fitted by hand from the front of the unit.",
+            "type": "logistics",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0027"
+            ]
+        },
+        {
+            "id": "PWR-0001",
+            "component": "PWR",
+            "title": "Supply of the subsystems",
+            "text": "The power unit shall supply the pumps with 230 V AC and the control subsystem with 24 V DC ± 5 % at up to 10 A.",
+            "type": "capability",
+            "group": "Power distribution",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0010"
+            ]
+        },
+        {
+            "id": "PWR-0002",
+            "component": "PWR",
+            "title": "Reserve for the control subsystem",
+            "text": "The power unit shall supply the control subsystem for at least 10 min after the loss of the external supply.",
+            "type": "capability",
+            "group": "Energy reserve",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "Allows a generator to be refuelled without losing records.",
+            "source": "",
+            "parents": [
+                "WPU-0008",
+                "WPU-0023"
+            ]
+        },
+        {
+            "id": "PWR-0003",
+            "component": "PWR",
+            "title": "Supply connector",
+            "text": "The power unit shall provide a 32 A, 230 V inlet connector according to IEC 60309.",
+            "type": "externalInterface",
+            "group": "External power supply",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0010"
+            ]
+        },
+        {
+            "id": "PWR-0004",
+            "component": "PWR",
+            "title": "Keyed outputs",
+            "text": "The power unit shall use a different connector key for each of its outputs.",
+            "type": "internalInterface",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0012"
+            ]
+        },
+        {
+            "id": "PWR-0005",
+            "component": "PWR",
+            "title": "Emergency stop circuit",
+            "text": "The power unit shall disconnect the pump outputs within 0.2 s of the opening of the emergency stop circuit, independently of any software.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0016"
+            ]
+        },
+        {
+            "id": "PWR-0006",
+            "component": "PWR",
+            "title": "Residual current",
+            "text": "The power unit shall disconnect its outputs when the residual current exceeds 30 mA.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "The unit is used by persons standing on wet ground.",
+            "source": "",
+            "parents": [
+                "WPU-0010"
+            ]
+        },
+        {
+            "id": "PWR-0007",
+            "component": "PWR",
+            "title": "Enclosure",
+            "text": "The power unit shall have an enclosure with a degree of protection of at least IP54.",
+            "type": "environment",
+            "group": "",
+            "verification": [
+                "test",
+                "inspection"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0018"
+            ]
+        },
+        {
+            "id": "PWR-0008",
+            "component": "PWR",
+            "title": "Mass",
+            "text": "The power unit shall have a mass of 50 kg or less and four carrying handles.",
+            "type": "packaging",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0029"
+            ]
+        },
+        {
+            "id": "CTL-0001",
+            "component": "CTL",
+            "title": "Mode management",
+            "text": "The control subsystem shall manage the operating modes of the system and the transitions between them.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0001"
+            ]
+        },
+        {
+            "id": "CTL-0002",
+            "component": "CTL",
+            "title": "Production sequence",
+            "text": "The control subsystem shall perform the start, production and stop sequences after a single operator command.",
+            "type": "capability",
+            "group": "Process control",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0006"
+            ]
+        },
+        {
+            "id": "CTL-0003",
+            "component": "CTL",
+            "title": "Chlorine control",
+            "text": "The control subsystem shall keep the free chlorine concentration within 0.1 mg/L of the set point in steady operation.",
+            "type": "capability",
+            "group": "Process control",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0005"
+            ]
+        },
+        {
+            "id": "CTL-0004",
+            "component": "CTL",
+            "title": "Backwash control",
+            "text": "The control subsystem shall start a backwash when the pressure drop across the filters has exceeded 0.8 bar for 10 s.",
+            "type": "capability",
+            "group": "Process control",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "The delay avoids reactions to short pressure peaks.",
+            "source": "",
+            "parents": [
+                "WPU-0007"
+            ]
+        },
+        {
+            "id": "CTL-0005",
+            "component": "CTL",
+            "title": "Recording",
+            "text": "The control subsystem shall record the process values with their time and keep them for at least 90 days.",
+            "type": "capability",
+            "group": "Monitoring and records",
+            "verification": [
+                "test",
+                "analysis"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0008",
+                "WPU-0013"
+            ]
+        },
+        {
+            "id": "CTL-0006",
+            "component": "CTL",
+            "title": "Export",
+            "text": "The control subsystem shall export the records of a selected period to a USB memory device.",
+            "type": "externalInterface",
+            "group": "USB port",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0011"
+            ]
+        },
+        {
+            "id": "CTL-0007",
+            "component": "CTL",
+            "title": "Sensor acquisition",
+            "text": "The control subsystem shall read the 4 mA to 20 mA sensor signals at least 10 times per second.",
+            "type": "externalInterface",
+            "group": "Treatment sensors",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0012"
+            ]
+        },
+        {
+            "id": "CTL-0008",
+            "component": "CTL",
+            "title": "Reaction to unsafe water",
+            "text": "The control subsystem shall command the outlet valve closed within 1 s when the turbidity or free chlorine concentration is outside its limits.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0015"
+            ]
+        },
+        {
+            "id": "CTL-0009",
+            "component": "CTL",
+            "title": "User roles",
+            "text": "The control subsystem shall distinguish the roles Operator, Supervisor and Maintainer and restrict functions according to the role.",
+            "type": "security",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0017"
+            ]
+        },
+        {
+            "id": "CTL-0010",
+            "component": "CTL",
+            "title": "Controller and panel",
+            "text": "The control subsystem shall use one industrial controller with a touch panel of at least 10 inches.",
+            "type": "computerHardware",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0019"
+            ]
+        },
+        {
+            "id": "CTL-0011",
+            "component": "CTL",
+            "title": "Processor budget",
+            "text": "The control subsystem shall use no more than 50 % of the processor time, averaged over any period of 10 s.",
+            "type": "computerUtilization",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0020"
+            ]
+        },
+        {
+            "id": "CTL-0012",
+            "component": "CTL",
+            "title": "Operating system",
+            "text": "The control subsystem shall use a long-term maintained Linux distribution with a real-time kernel.",
+            "type": "computerSoftware",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0021"
+            ]
+        },
+        {
+            "id": "CTL-0013",
+            "component": "CTL",
+            "title": "Internal network",
+            "text": "The control subsystem shall connect its software items through local network connections that are not reachable from outside the unit.",
+            "type": "computerCommunications",
+            "group": "",
+            "verification": [
+                "inspection",
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0022"
+            ]
+        },
+        {
+            "id": "CTL-0014",
+            "component": "CTL",
+            "title": "Single operating position",
+            "text": "The control subsystem shall allow all routine operation from one touch panel by one person.",
+            "type": "personnel",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0025",
+                "WPU-0002"
+            ]
+        },
+        {
+            "id": "CTL-0015",
+            "component": "CTL",
+            "title": "Adjustable parameters",
+            "text": "The control subsystem shall keep the chlorine set point and alarm limits as parameters that can be changed on site.",
+            "type": "adaptation",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0014"
+            ]
+        },
+        {
+            "id": "CTL-0016",
+            "component": "CTL",
+            "title": "Simulated process",
+            "text": "The control subsystem shall offer a training function in which all outputs to pumps and valves are disabled.",
+            "type": "training",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0026"
+            ]
+        },
+        {
+            "id": "CTL-0017",
+            "component": "CTL",
+            "title": "Selectable language",
+            "text": "The control subsystem shall allow the operator to select the language of the texts.",
+            "type": "other",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0028"
+            ]
+        },
+        {
+            "id": "CTL-0018",
+            "component": "CTL",
+            "title": "Restart",
+            "text": "The control subsystem shall be ready for operation within 2 min of the return of its power supply.",
+            "type": "quality",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "WPU-0023"
+            ]
+        },
+        {
+            "id": "PCS-0001",
+            "component": "PCS",
+            "title": "Mode state machine",
+            "text": "The process control software shall permit only the mode transitions given in paragraph 3.1 and reject all others.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0001"
+            ]
+        },
+        {
+            "id": "PCS-0002",
+            "component": "PCS",
+            "title": "Start and stop",
+            "text": "The process control software shall reach full production within 90 s of a start command and stop all pumps within 10 s of a stop command.",
+            "type": "capability",
+            "group": "Production sequence",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0002"
+            ]
+        },
+        {
+            "id": "PCS-0003",
+            "component": "PCS",
+            "title": "Control loop",
+            "text": "The process control software shall compute the chlorine dosing rate every 500 ms from the measured flow and concentration.",
+            "type": "capability",
+            "group": "Dosing control",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0003"
+            ]
+        },
+        {
+            "id": "PCS-0004",
+            "component": "PCS",
+            "title": "Backwash trigger",
+            "text": "The process control software shall start the backwash sequence when the filtered pressure drop has exceeded its limit for 10 s.",
+            "type": "capability",
+            "group": "Backwash control",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0004"
+            ]
+        },
+        {
+            "id": "PCS-0005",
+            "component": "PCS",
+            "title": "Recording interval",
+            "text": "The process control software shall store one record of all process values every 10 s.",
+            "type": "capability",
+            "group": "Data recording",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "Six times more often than the system requires.",
+            "source": "",
+            "parents": [
+                "CTL-0005"
+            ]
+        },
+        {
+            "id": "PCS-0006",
+            "component": "PCS",
+            "title": "Sensor failure",
+            "text": "The process control software shall treat a sensor signal below 3.6 mA or above 21 mA as a failed sensor.",
+            "type": "externalInterface",
+            "group": "Sensor inputs",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "Detects broken wires and short circuits.",
+            "source": "",
+            "parents": [
+                "CTL-0007"
+            ]
+        },
+        {
+            "id": "PCS-0007",
+            "component": "PCS",
+            "title": "Publication of values",
+            "text": "The process control software shall publish the current process values and mode at least twice per second.",
+            "type": "externalInterface",
+            "group": "Process data link",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0013"
+            ]
+        },
+        {
+            "id": "PCS-0008",
+            "component": "PCS",
+            "title": "Process image",
+            "text": "The process control software shall exchange process values between its components only through the process image.",
+            "type": "internalInterface",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "A single source of values prevents contradictory reactions.",
+            "source": "",
+            "parents": [
+                "CTL-0008"
+            ]
+        },
+        {
+            "id": "PCS-0009",
+            "component": "PCS",
+            "title": "Record content",
+            "text": "The process control software shall store in each record the time, mode, flow, turbidity, free chlorine, pressure and a validity flag for each value.",
+            "type": "internalData",
+            "group": "",
+            "verification": [
+                "test",
+                "inspection"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0005"
+            ]
+        },
+        {
+            "id": "PCS-0010",
+            "component": "PCS",
+            "title": "Parameter file",
+            "text": "The process control software shall reject any parameter outside its permitted range and continue with the last valid value.",
+            "type": "adaptation",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0015"
+            ]
+        },
+        {
+            "id": "PCS-0011",
+            "component": "PCS",
+            "title": "Closing the outlet",
+            "text": "The process control software shall command the outlet valve closed within 200 ms of receiving a sensor value outside its limits.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0008"
+            ]
+        },
+        {
+            "id": "PCS-0012",
+            "component": "PCS",
+            "title": "Supervision of the control cycle",
+            "text": "The process control software shall set all outputs to the safe state when three consecutive control cycles are missed.",
+            "type": "safety",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0008"
+            ]
+        },
+        {
+            "id": "PCS-0013",
+            "component": "PCS",
+            "title": "Authorized changes",
+            "text": "The process control software shall accept a change of a parameter only from a session with the role Supervisor or Maintainer.",
+            "type": "security",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0009"
+            ]
+        },
+        {
+            "id": "PCS-0014",
+            "component": "PCS",
+            "title": "Execution platform",
+            "text": "The process control software shall run on the controller and operating system selected for the control subsystem.",
+            "type": "environment",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0010",
+                "CTL-0012"
+            ]
+        },
+        {
+            "id": "PCS-0015",
+            "component": "PCS",
+            "title": "Processor share",
+            "text": "The process control software shall use no more than 30 % of the processor time, averaged over any period of 10 s.",
+            "type": "computerUtilization",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0011"
+            ]
+        },
+        {
+            "id": "PCS-0016",
+            "component": "PCS",
+            "title": "Third-party components",
+            "text": "The process control software shall use only the third-party components named in the Software Version Description.",
+            "type": "computerSoftware",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0012"
+            ]
+        },
+        {
+            "id": "PCS-0017",
+            "component": "PCS",
+            "title": "Recovery after power loss",
+            "text": "The process control software shall resume recording within 60 s of the start of the controller and lose no record older than 10 s.",
+            "type": "quality",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0018",
+                "CTL-0005"
+            ]
+        },
+        {
+            "id": "PCS-0018",
+            "component": "PCS",
+            "title": "Separation of safety functions",
+            "text": "The process control software shall execute its safety functions in a process separate from all other functions.",
+            "type": "design",
+            "group": "",
+            "verification": [
+                "inspection",
+                "analysis"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0008"
+            ]
+        },
+        {
+            "id": "PCS-0019",
+            "component": "PCS",
+            "title": "Simulation",
+            "text": "The process control software shall replace all sensor inputs with simulated values and disable all outputs while the training function is active.",
+            "type": "training",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0016"
+            ]
+        },
+        {
+            "id": "OIS-0001",
+            "component": "OIS",
+            "title": "Mode display",
+            "text": "The operator interface software shall display the current mode on every screen.",
+            "type": "states",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0001",
+                "CTL-0014"
+            ]
+        },
+        {
+            "id": "OIS-0002",
+            "component": "OIS",
+            "title": "Process values",
+            "text": "The operator interface software shall display flow, turbidity, free chlorine and pressure with an age of 1 s or less.",
+            "type": "capability",
+            "group": "Process display",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0014"
+            ]
+        },
+        {
+            "id": "OIS-0003",
+            "component": "OIS",
+            "title": "Alarm presentation",
+            "text": "The operator interface software shall display an alarm within 1 s of its occurrence and keep it visible until it is acknowledged.",
+            "type": "capability",
+            "group": "Alarm handling",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0008",
+                "CTL-0014"
+            ]
+        },
+        {
+            "id": "OIS-0004",
+            "component": "OIS",
+            "title": "Start and stop",
+            "text": "The operator interface software shall offer the commands Start and Stop on the main screen.",
+            "type": "capability",
+            "group": "Operator commands",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0002",
+                "CTL-0014"
+            ]
+        },
+        {
+            "id": "OIS-0005",
+            "component": "OIS",
+            "title": "Export duration",
+            "text": "The operator interface software shall export the records of 90 days within 5 min.",
+            "type": "capability",
+            "group": "Export of records",
+            "verification": [
+                "test"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0006"
+            ]
+        },
+        {
+            "id": "OIS-0006",
+            "component": "OIS",
+            "title": "File systems",
+            "text": "The operator interface software shall write to USB memory devices formatted with FAT32 or exFAT.",
+            "type": "externalInterface",
+            "group": "USB memory device",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0006"
+            ]
+        },
+        {
+            "id": "OIS-0007",
+            "component": "OIS",
+            "title": "Loss of the link",
+            "text": "The operator interface software shall mark all process values as invalid when no data has been received for 3 s.",
+            "type": "externalInterface",
+            "group": "Process data link",
+            "verification": [
+                "test"
+            ],
+            "criticality": "critical",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0013"
+            ]
+        },
+        {
+            "id": "OIS-0008",
+            "component": "OIS",
+            "title": "Audit trail",
+            "text": "The operator interface software shall store every command and parameter change with its time and the name of the user.",
+            "type": "internalData",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0009"
+            ]
+        },
+        {
+            "id": "OIS-0009",
+            "component": "OIS",
+            "title": "Login",
+            "text": "The operator interface software shall lock an account for 10 min after five failed login attempts and end a session after 10 min without input.",
+            "type": "security",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0009"
+            ]
+        },
+        {
+            "id": "OIS-0010",
+            "component": "OIS",
+            "title": "Panel",
+            "text": "The operator interface software shall use the full screen of the touch panel at a resolution of 1280 x 800 pixels.",
+            "type": "environment",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0010"
+            ]
+        },
+        {
+            "id": "OIS-0011",
+            "component": "OIS",
+            "title": "Processor share",
+            "text": "The operator interface software shall use no more than 20 % of the processor time, averaged over any period of 10 s.",
+            "type": "computerUtilization",
+            "group": "",
+            "verification": [
+                "test"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0011"
+            ]
+        },
+        {
+            "id": "OIS-0012",
+            "component": "OIS",
+            "title": "Ease of use",
+            "text": "The operator interface software shall make every routine function available within three touches from the main screen.",
+            "type": "quality",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0014"
+            ]
+        },
+        {
+            "id": "OIS-0013",
+            "component": "OIS",
+            "title": "Operation with gloves",
+            "text": "The operator interface software shall use touch controls of at least 15 mm x 15 mm.",
+            "type": "personnel",
+            "group": "",
+            "verification": [
+                "inspection"
+            ],
+            "criticality": "medium",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0014"
+            ]
+        },
+        {
+            "id": "OIS-0014",
+            "component": "OIS",
+            "title": "Marking of the training function",
+            "text": "The operator interface software shall display the word TRAINING on every screen while the training function is active.",
+            "type": "training",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "high",
+            "status": "approved",
+            "rationale": "Simulated values must never be taken for real ones.",
+            "source": "",
+            "parents": [
+                "CTL-0016"
+            ]
+        },
+        {
+            "id": "OIS-0015",
+            "component": "OIS",
+            "title": "Change of language",
+            "text": "The operator interface software shall change the language of all texts without a restart.",
+            "type": "other",
+            "group": "",
+            "verification": [
+                "demonstration"
+            ],
+            "criticality": "low",
+            "status": "approved",
+            "rationale": "",
+            "source": "",
+            "parents": [
+                "CTL-0017"
+            ]
+        }
+    ],
+    "tests": [
+        {
+            "id": "TST-0001",
+            "component": "WPU",
+            "title": "Set-up and production by the crew",
+            "method": "demonstration",
+            "procedure": "1. Two persons unpack and connect the unit.\n2. One person starts production.\n3. Stop production after 30 min.\n4. Actuate and reset the emergency stop.",
+            "expected": "Set-up takes 60 min or less. After the start command no further action is needed. The panel shows the correct mode in every step.",
+            "requirements": [
+                "WPU-0025",
+                "WPU-0001",
+                "WPU-0002",
+                "WPU-0006"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-15T10:30:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "J. Lind (customer)",
+                    "itemVersion": "1.0",
+                    "actual": "Set-up took 47 min. Production ran without intervention. All modes were shown correctly."
+                }
+            ]
+        },
+        {
+            "id": "TST-0002",
+            "component": "WPU",
+            "title": "Production from river water",
+            "method": "test",
+            "procedure": "1. Connect the unit to the river at the test site.\n2. Produce water for 8 h.\n3. Take a sample at the outlet every 30 min and analyse it in the laboratory.",
+            "expected": "At least 16 000 L are produced. All samples have a turbidity of 1 NTU or less and 0.5 mg/L to 1.0 mg/L of free chlorine.",
+            "requirements": [
+                "WPU-0003",
+                "WPU-0004",
+                "WPU-0005"
+            ],
+            "runs": []
+        },
+        {
+            "id": "TST-0003",
+            "component": "WPU",
+            "title": "Reaction to unsafe water",
+            "method": "test",
+            "procedure": "1. Run production in the workshop.\n2. Inject clay suspension after the filters.\n3. Record the reference turbidity and the outlet flow.\n4. Repeat with the chlorine supply closed.",
+            "expected": "The outlet flow is zero 5 s or less after the limit is exceeded. The measured turbidity differs from the reference by 0.1 NTU or less.",
+            "requirements": [
+                "WPU-0015",
+                "TRT-0008",
+                "TRT-0010"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-15T14:20:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "J. Lind (customer)",
+                    "itemVersion": "1.0",
+                    "actual": "Flow stopped after 2.4 s (turbidity) and 2.6 s (chlorine). Largest difference from the reference 0.06 NTU."
+                }
+            ]
+        },
+        {
+            "id": "TST-0004",
+            "component": "WPU",
+            "title": "Emergency stop",
+            "method": "test",
+            "procedure": "Actuate each of the two emergency stop controls during production and record the pump voltage.",
+            "expected": "The pump voltage is removed within 0.2 s.",
+            "requirements": [
+                "WPU-0016",
+                "PWR-0005"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-15T15:05:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "J. Lind (customer)",
+                    "itemVersion": "1.0",
+                    "actual": "0.06 s and 0.07 s."
+                }
+            ]
+        },
+        {
+            "id": "TST-0005",
+            "component": "WPU",
+            "title": "Climate",
+            "method": "test",
+            "procedure": "1. Operate the unit in the climatic chamber for 4 h at 0 °C.\n2. Repeat at 45 °C and 95 % relative humidity.",
+            "expected": "The unit produces at its rated flow without alarms at both temperatures.",
+            "requirements": [
+                "WPU-0018"
+            ],
+            "runs": [
+                {
+                    "result": "failed",
+                    "when": "2026-12-17T16:40:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "0 °C: no deviation. 45 °C: the controller reported overheating after 2 h 50 min and stopped production."
+                }
+            ]
+        },
+        {
+            "id": "TST-0006",
+            "component": "WPU",
+            "title": "Supply limits",
+            "method": "test",
+            "procedure": "Operate at 207 V, 230 V and 253 V. Measure the power drawn and the 24 V output at 10 A.",
+            "expected": "The unit operates normally, draws 5 kW or less, and the output stays within 22.8 V and 25.2 V.",
+            "requirements": [
+                "WPU-0010",
+                "PWR-0001"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-08T11:15:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "Highest power 4.3 kW. Output between 23.7 V and 24.2 V."
+                }
+            ]
+        },
+        {
+            "id": "TST-0007",
+            "component": "WPU",
+            "title": "Records and export",
+            "method": "test",
+            "procedure": "1. Produce for 2 h.\n2. Export the records to a USB memory device.\n3. Compare them with the reference instruments and a UTC clock.\n4. Calculate the storage needed for 90 days.",
+            "expected": "There is at least one record per minute. The time differs by 1 s or less. The storage is sufficient.",
+            "requirements": [
+                "WPU-0008",
+                "WPU-0011",
+                "WPU-0013",
+                "CTL-0005",
+                "CTL-0006"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-11T13:30:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "720 records in 2 h, time difference below 1 s. 90 days need 0.2 GB of 32 GB."
+                }
+            ]
+        },
+        {
+            "id": "TST-0008",
+            "component": "WPU",
+            "title": "Inspection of construction",
+            "method": "inspection",
+            "procedure": "Compare the unit with the drawings, parts lists, certificates and data sheets.",
+            "expected": "All listed requirements are met and documented by certificates.",
+            "requirements": [
+                "WPU-0009",
+                "WPU-0012",
+                "WPU-0019",
+                "WPU-0021",
+                "WPU-0022",
+                "WPU-0024",
+                "WPU-0029",
+                "TRT-0006",
+                "TRT-0011",
+                "PWR-0003",
+                "PWR-0004",
+                "PWR-0008",
+                "CTL-0010",
+                "CTL-0012"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-09T09:00:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "No deviations. Certificates are filed under HYD-CRT-011."
+                }
+            ]
+        },
+        {
+            "id": "TST-0009",
+            "component": "WPU",
+            "title": "Inlet pressure",
+            "method": "test",
+            "procedure": "Supply water of 100 NTU at 0 bar and 3 bar and measure the flow.",
+            "expected": "The filtered flow is at least 2000 L/h and there are no leaks.",
+            "requirements": [
+                "WPU-0009",
+                "TRT-0002"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-08T14:45:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "2140 L/h at 0 bar and 2310 L/h at 3 bar. No leaks."
+                }
+            ]
+        },
+        {
+            "id": "TST-0010",
+            "component": "WPU",
+            "title": "Availability analysis",
+            "method": "analysis",
+            "procedure": "Calculate the availability from the failure rates of the parts and a repair time of 4 h.",
+            "expected": "The availability is 98 % or more.",
+            "requirements": [
+                "WPU-0023"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-11-26T10:00:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "Calculated availability 99.1 %."
+                }
+            ]
+        },
+        {
+            "id": "TST-0011",
+            "component": "WPU",
+            "title": "Settings, language and training",
+            "method": "demonstration",
+            "procedure": "1. Try to change the chlorine set point as Operator, then as Supervisor.\n2. Change the language.\n3. Start the training function and simulate production.",
+            "expected": "Only the Supervisor can change the set point. All texts change language. TRAINING is shown on every screen and no pump runs.",
+            "requirements": [
+                "WPU-0014",
+                "WPU-0017",
+                "WPU-0026",
+                "WPU-0028",
+                "CTL-0009",
+                "CTL-0015",
+                "CTL-0017",
+                "OIS-0014",
+                "OIS-0015"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-11T15:50:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "1.0",
+                    "actual": "As expected."
+                }
+            ]
+        },
+        {
+            "id": "TST-0012",
+            "component": "TRT",
+            "title": "Filter performance",
+            "method": "test",
+            "procedure": "Feed water of 100 NTU at 2000 L/h for 4 h and measure the turbidity after the filters.",
+            "expected": "The turbidity is 0.5 NTU or less at all times.",
+            "requirements": [
+                "TRT-0003"
+            ],
+            "runs": [
+                {
+                    "result": "failed",
+                    "when": "2026-11-19T15:20:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "TRT prototype 1",
+                    "actual": "Peaks of 0.7 NTU after each start. The seal of the second stage was leaking."
+                },
+                {
+                    "result": "passed",
+                    "when": "2026-12-03T15:10:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "TRT prototype 2",
+                    "actual": "Largest value 0.31 NTU with the new seal."
+                }
+            ]
+        },
+        {
+            "id": "TST-0013",
+            "component": "TRT",
+            "title": "Chlorine dosing accuracy",
+            "method": "test",
+            "procedure": "Dose 0.2 mg/L, 1 mg/L and 2 mg/L at the rated flow and analyse three samples each.",
+            "expected": "The error is 0.05 mg/L or less.",
+            "requirements": [
+                "TRT-0004"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-03T16:40:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "TRT prototype 2",
+                    "actual": "Largest error 0.03 mg/L."
+                }
+            ]
+        },
+        {
+            "id": "TST-0014",
+            "component": "TRT",
+            "title": "Backwash and filter replacement",
+            "method": "test",
+            "procedure": "1. Raise the pressure drop above 0.8 bar with a loaded filter.\n2. Measure the duration of the backwash.\n3. Replace one cartridge by hand.",
+            "expected": "The backwash starts automatically and takes 5 min or less. The replacement takes 15 min or less.",
+            "requirements": [
+                "TRT-0005",
+                "TRT-0012",
+                "WPU-0007",
+                "WPU-0027"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-04T10:10:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "TRT prototype 2",
+                    "actual": "Backwash 4 min 10 s; replacement 9 min."
+                }
+            ]
+        },
+        {
+            "id": "TST-0015",
+            "component": "TRT",
+            "title": "Behaviour without power or signal",
+            "method": "test",
+            "procedure": "1. Interrupt the control signal and then the power of the outlet valve during production.\n2. Compare the 4 mA to 20 mA signals with calibrated instruments.",
+            "expected": "The valve closes in both cases. The signals agree with the instruments within their tolerance.",
+            "requirements": [
+                "TRT-0001",
+                "TRT-0007"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-04T11:30:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "TRT prototype 2",
+                    "actual": "The valve closed after 1.4 s and 1.5 s. All signals within tolerance."
+                }
+            ]
+        },
+        {
+            "id": "TST-0016",
+            "component": "TRT",
+            "title": "Draining",
+            "method": "demonstration",
+            "procedure": "Open all drain valves of the filled unit and weigh it after 10 min.",
+            "expected": "Less than 0.2 L of water remains.",
+            "requirements": [
+                "TRT-0009"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-04T13:00:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "TRT prototype 2",
+                    "actual": "0.1 L remained. One drain valve was overlooked in the first attempt."
+                }
+            ]
+        },
+        {
+            "id": "TST-0017",
+            "component": "PWR",
+            "title": "Energy reserve",
+            "method": "test",
+            "procedure": "Remove the external supply with a fully charged battery and measure the time until the control subsystem stops.",
+            "expected": "At least 10 min.",
+            "requirements": [
+                "PWR-0002"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-01T10:20:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PWR 0.2",
+                    "actual": "23 min."
+                }
+            ]
+        },
+        {
+            "id": "TST-0018",
+            "component": "PWR",
+            "title": "Residual current protection",
+            "method": "test",
+            "procedure": "Apply residual currents of 15 mA and 30 mA to each output with a test instrument.",
+            "expected": "No disconnection at 15 mA; disconnection at 30 mA.",
+            "requirements": [
+                "PWR-0006"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-01T11:00:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PWR 0.2",
+                    "actual": "All outputs disconnected between 22 mA and 26 mA."
+                }
+            ]
+        },
+        {
+            "id": "TST-0019",
+            "component": "PWR",
+            "title": "Degree of protection",
+            "method": "test",
+            "procedure": "Test the enclosure against dust and splashing water according to IEC 60529.",
+            "expected": "The enclosure meets IP54.",
+            "requirements": [
+                "PWR-0007"
+            ],
+            "runs": [
+                {
+                    "result": "blocked",
+                    "when": "2026-12-10T09:30:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PWR 0.2",
+                    "actual": "The test facility was not available. New date: 12 January 2027."
+                }
+            ]
+        },
+        {
+            "id": "TST-0020",
+            "component": "CTL",
+            "title": "Modes and operation from the panel",
+            "method": "demonstration",
+            "procedure": "Operate the unit through all modes using only the touch panel.",
+            "expected": "All modes can be reached and are displayed. One Start command is sufficient.",
+            "requirements": [
+                "CTL-0001",
+                "CTL-0002",
+                "CTL-0014",
+                "OIS-0001",
+                "OIS-0004",
+                "OIS-0010"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-07T10:00:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "CTL 1.0",
+                    "actual": "As expected."
+                }
+            ]
+        },
+        {
+            "id": "TST-0021",
+            "component": "CTL",
+            "title": "Chlorine control and safety reaction",
+            "method": "test",
+            "procedure": "1. Connect the control subsystem to the process simulator.\n2. Change the simulated flow by 20 %.\n3. Simulate values outside each limit.\n4. Raise the simulated pressure drop above 0.8 bar.",
+            "expected": "The concentration returns to within 0.1 mg/L. The valve command follows within 1 s. The backwash starts after 10 s.",
+            "requirements": [
+                "CTL-0003",
+                "CTL-0004",
+                "CTL-0007",
+                "CTL-0008"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-07T13:15:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "CTL 1.0",
+                    "actual": "Deviation in steady operation 0.04 mg/L; valve command after 0.2 s; backwash after 10.1 s; inputs read 10 times per second."
+                }
+            ]
+        },
+        {
+            "id": "TST-0022",
+            "component": "CTL",
+            "title": "Processor load, restart and network",
+            "method": "test",
+            "procedure": "1. Record the processor load for 1 h of production.\n2. Interrupt and restore the power.\n3. Scan the unit for open network ports from outside.",
+            "expected": "System load 50 % or less, PCS 30 % or less, OIS 20 % or less. Ready within 2 min. No reachable port.",
+            "requirements": [
+                "CTL-0011",
+                "CTL-0013",
+                "CTL-0018",
+                "PCS-0015",
+                "OIS-0011",
+                "WPU-0020"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-07T15:30:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "CTL 1.0",
+                    "actual": "System 31 %, PCS 14 %, OIS 11 %. Ready after 68 s. No port reachable."
+                }
+            ]
+        },
+        {
+            "id": "TST-0023",
+            "component": "CTL",
+            "title": "Outputs in the training function",
+            "method": "test",
+            "procedure": "Start the training function, run a simulated production and measure all outputs.",
+            "expected": "All outputs stay off while the panel shows simulated values.",
+            "requirements": [
+                "CTL-0016",
+                "PCS-0019"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-07T16:30:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "CTL 1.0",
+                    "actual": "No output was activated."
+                }
+            ]
+        },
+        {
+            "id": "TST-0024",
+            "component": "PCS",
+            "title": "Mode transitions",
+            "method": "test",
+            "procedure": "Send every command in every mode on the target controller and compare the result with paragraph 3.1 of the SRS.",
+            "expected": "Only the permitted transitions take place.",
+            "requirements": [
+                "PCS-0001",
+                "PCS-0014"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-11-24T10:00:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 0.9",
+                    "actual": "All 48 combinations correct."
+                }
+            ]
+        },
+        {
+            "id": "TST-0025",
+            "component": "PCS",
+            "title": "Production and backwash sequences",
+            "method": "test",
+            "procedure": "Run the sequences on the process simulator and record the outputs.",
+            "expected": "Full production within 90 s; pumps stopped within 10 s; backwash after 10 s above the limit.",
+            "requirements": [
+                "PCS-0002",
+                "PCS-0004"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-11-24T11:20:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 0.9",
+                    "actual": "74 s; 6 s; 10.1 s."
+                }
+            ]
+        },
+        {
+            "id": "TST-0026",
+            "component": "PCS",
+            "title": "Dosing cycle and publication of values",
+            "method": "test",
+            "procedure": "Record the computed dosing rates and the messages on the process data link for 10 min.",
+            "expected": "A new dosing rate every 500 ms and at least two messages per second.",
+            "requirements": [
+                "PCS-0003",
+                "PCS-0007"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-11-24T14:00:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 0.9",
+                    "actual": "500 ms ± 3 ms; five messages per second."
+                }
+            ]
+        },
+        {
+            "id": "TST-0027",
+            "component": "PCS",
+            "title": "Sensor failure and unsafe values",
+            "method": "test",
+            "procedure": "1. Set each input to 3.5 mA, 21.1 mA and beyond its limits.\n2. Suspend the control process for 300 ms.",
+            "expected": "The outlet valve command is withdrawn within 200 ms. After three missed cycles all outputs are in the safe state.",
+            "requirements": [
+                "PCS-0006",
+                "PCS-0011",
+                "PCS-0012"
+            ],
+            "runs": [
+                {
+                    "result": "failed",
+                    "when": "2026-11-25T09:40:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 0.9",
+                    "actual": "A signal of 21.1 mA was accepted as valid. All other cases correct."
+                },
+                {
+                    "result": "passed",
+                    "when": "2026-12-02T09:15:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 1.0",
+                    "actual": "All cases correct. Longest reaction 110 ms."
+                }
+            ]
+        },
+        {
+            "id": "TST-0028",
+            "component": "PCS",
+            "title": "Recording and recovery",
+            "method": "test",
+            "procedure": "Record for 1 h, remove the power during writing, restore it and examine the records.",
+            "expected": "One complete record every 10 s. Recording resumes within 60 s and no record older than 10 s is missing.",
+            "requirements": [
+                "PCS-0005",
+                "PCS-0009",
+                "PCS-0017"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-02T11:00:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 1.0",
+                    "actual": "Recording resumed after 41 s. No record was lost."
+                }
+            ]
+        },
+        {
+            "id": "TST-0029",
+            "component": "PCS",
+            "title": "Parameters and authorization",
+            "method": "test",
+            "procedure": "Send valid and invalid parameters from sessions with each role.",
+            "expected": "Invalid values and changes by an Operator are rejected; the last valid value remains in use.",
+            "requirements": [
+                "PCS-0010",
+                "PCS-0013"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-02T13:20:00+01:00",
+                    "tester": "M. Okafor",
+                    "witness": "",
+                    "itemVersion": "PCS 1.0",
+                    "actual": "All 36 cases correct."
+                }
+            ]
+        },
+        {
+            "id": "TST-0030",
+            "component": "PCS",
+            "title": "Review of design and code",
+            "method": "inspection",
+            "procedure": "Inspect the design, the source code and the list of third-party components.",
+            "expected": "Values are exchanged only through the process image, the safety functions run in their own process and all components are listed.",
+            "requirements": [
+                "PCS-0008",
+                "PCS-0016",
+                "PCS-0018"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-11-20T10:00:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "PCS 0.9",
+                    "actual": "No findings."
+                }
+            ]
+        },
+        {
+            "id": "TST-0031",
+            "component": "OIS",
+            "title": "Display, alarms and loss of the link",
+            "method": "test",
+            "procedure": "1. Change the simulated values and measure the delay on the panel.\n2. Trigger each alarm.\n3. Interrupt the process data link.",
+            "expected": "Values and alarms appear within 1 s. All values are marked invalid 3 s after the interruption.",
+            "requirements": [
+                "OIS-0002",
+                "OIS-0003",
+                "OIS-0007"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-03T10:00:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "OIS 1.0",
+                    "actual": "Largest delay 0.4 s. Values marked invalid after 3.0 s."
+                }
+            ]
+        },
+        {
+            "id": "TST-0032",
+            "component": "OIS",
+            "title": "Export to USB memory devices",
+            "method": "test",
+            "procedure": "Export the records of 90 days to a FAT32 and an exFAT device.",
+            "expected": "Each export takes 5 min or less and the files can be read.",
+            "requirements": [
+                "OIS-0005",
+                "OIS-0006"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-03T11:10:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "OIS 1.0",
+                    "actual": "1 min 50 s and 1 min 35 s. All files readable."
+                }
+            ]
+        },
+        {
+            "id": "TST-0033",
+            "component": "OIS",
+            "title": "Login and audit trail",
+            "method": "test",
+            "procedure": "1. Enter a wrong password five times.\n2. Leave a session unused for 10 min.\n3. Examine the audit trail.",
+            "expected": "The account is locked for 10 min, the session ends after 10 min and all actions are recorded with name and time.",
+            "requirements": [
+                "OIS-0008",
+                "OIS-0009"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-03T13:45:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "OIS 1.0",
+                    "actual": "As expected."
+                }
+            ]
+        },
+        {
+            "id": "TST-0034",
+            "component": "OIS",
+            "title": "Review of the screens",
+            "method": "inspection",
+            "procedure": "Count the touches needed for each routine function and measure the controls on the panel.",
+            "expected": "At most three touches; all controls at least 15 mm x 15 mm.",
+            "requirements": [
+                "OIS-0012",
+                "OIS-0013"
+            ],
+            "runs": [
+                {
+                    "result": "passed",
+                    "when": "2026-12-03T14:30:00+01:00",
+                    "tester": "R. Keller",
+                    "witness": "",
+                    "itemVersion": "OIS 1.0",
+                    "actual": "At most three touches. Smallest control 16 mm x 16 mm."
+                }
+            ]
+        }
+    ],
+    "counters": {
+        "WPU": 29,
+        "TRT": 12,
+        "PWR": 8,
+        "CTL": 18,
+        "PCS": 19,
+        "OIS": 15,
+        "TST": 34
+    }
+}

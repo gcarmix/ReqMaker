@@ -199,7 +199,11 @@ void MainWindow::buildCommands()
     file->addAction(action(Glyph::Info, tr("A&bout ReqMaker"), {}, [this] {
         QMessageBox::about(this, tr("About ReqMaker"),
                            tr("<h3>ReqMaker %1</h3><p>Requirements management for system engineers, following "
-                              "MIL-STD-498.</p><p>Built with Qt %2.</p>")
+                              "MIL-STD-498.</p><p>Copyright © 2026 the ReqMaker authors.</p>"
+                              "<p>Free software under the "
+                              "<a href=\"https://www.gnu.org/licenses/gpl-3.0.html\">GNU General Public License, "
+                              "version 3</a>. It comes without any warranty.</p>"
+                              "<p>Uses Qt %2 under the GNU Lesser General Public License, version 3.</p>")
                                .arg(QApplication::applicationVersion(), QLatin1String(qVersion())));
     }));
     file->addAction(tr("About Q&t"), this, [] { QApplication::aboutQt(); });

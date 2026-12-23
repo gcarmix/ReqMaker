@@ -9,6 +9,7 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "ReqMaker"
       VALUE "FileVersion", "@PROJECT_VERSION@"
+      VALUE "LegalCopyright", "Copyright 2026 the ReqMaker authors. GNU GPL version 3."
       VALUE "ProductName", "ReqMaker"
       VALUE "ProductVersion", "@PROJECT_VERSION@"
     END

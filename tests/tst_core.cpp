@@ -5,7 +5,9 @@
 #include "core/Trace.h"
 #include "core/XlsxExport.h"
 
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QTemporaryDir>
@@ -151,6 +153,42 @@ private slots:
         other["formatVersion"] = 1;
         QVERIFY2(parse_(other, q, error), qPrintable(error));
         QCOMPARE(q.toJson(), p.toJson());
+    }
+
+    // The demo has to stay complete: every paragraph written and every link in place.
+    void demoIsComplete()
+    {
+        Project p;
+        QString error;
+        QStringList warnings;
+        const QString path = QFileInfo(sampleFile()).dir().filePath("water-purification-demo.rmp");
+        QVERIFY2(Project::load(path, p, error, warnings), qPrintable(error));
+        QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
+        QStringList problems;
+        for (const Component &c : std::as_const(p.components))
+            for (const Section &s : specSections()) {
+                const bool written = !c.sections.value(s.key).isEmpty() || !defaultSectionText(p, c, s.key).isEmpty();
+                bool filled = s.role == SectionRole::Container || s.role == SectionRole::Traceability || written;
+                for (const Requirement &r : std::as_const(p.requirements))
+                    filled |= r.component == c.code && r.type == s.key;
+                if (!filled)
+                    problems << c.code + ": " + s.title(SpecKind::Sss);
+            }
+        const auto tests = p.testIndex();
+        for (const Requirement &r : std::as_const(p.requirements))
+            if (!tests.contains(r.id))
+                problems << r.id + ": no test";
+        for (const Finding &f : checkProject(p))
+            if (!f.message.startsWith("The latest result is")) // one failed and one blocked test on purpose
+                problems << f.item + ": " + f.message;
+        QVERIFY2(problems.isEmpty(), qPrintable(problems.join('\n')));
+
+        const QString kept = qEnvironmentVariable("REQMAKER_TEST_OUTPUT");
+        for (const Component &c : std::as_const(p.components))
+            if (!kept.isEmpty())
+                QVERIFY(exportSpec(p, c.code, {true}, kept + "/demo-" + c.code + ".docx", error));
+        if (!kept.isEmpty())
+            QVERIFY(exportAtr(p, "WPU", {true}, kept + "/demo-ATR.docx", error));
     }
 
     void damagedFilesAreRejected()
