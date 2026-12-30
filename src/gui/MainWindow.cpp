@@ -43,11 +43,12 @@ namespace rm {
 namespace {
 
 // Portable: settings live beside the executable, falling back to the user profile on read-only media.
+// A macOS application bundle is signed and must not change, so there they are always in the user profile.
 QString settingsPath()
 {
     const QString file = QApplication::applicationName().toLower() + QStringLiteral(".ini"); // the tests have their own
     const QString appDir = QApplication::applicationDirPath();
-    if (QFileInfo(appDir).isWritable())
+    if (!appDir.endsWith(QStringLiteral(".app/Contents/MacOS")) && QFileInfo(appDir).isWritable())
         return QDir(appDir).filePath(file);
     return QDir(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation)).filePath(file);
 }
@@ -199,7 +200,7 @@ void MainWindow::buildCommands()
     file->addAction(action(Glyph::Info, tr("A&bout ReqMaker"), {}, [this] {
         QMessageBox::about(this, tr("About ReqMaker"),
                            tr("<h3>ReqMaker %1</h3><p>Requirements management for system engineers, following "
-                              "MIL-STD-498.</p><p>Copyright © 2026 the ReqMaker authors.</p>"
+                              "MIL-STD-498.</p><p>Copyright © 2026 Carmix.</p>"
                               "<p>Free software under the "
                               "<a href=\"https://www.gnu.org/licenses/gpl-3.0.html\">GNU General Public License, "
                               "version 3</a>. It comes without any warranty.</p>"
@@ -509,6 +510,20 @@ void MainWindow::open()
     const QString path = QFileDialog::getOpenFileName(this, tr("Open project"), QFileInfo(m_path).path(),
                                                       tr("ReqMaker projects (*.rmp);;Older ReqMaker projects (*.json);;All files (*)"));
     if (!path.isEmpty())
+        openFile(path);
+}
+
+void MainWindow::openRequested(const QString &path)
+{
+    if (QApplication::activeModalWidget()) { // an open dialog refers to the current project
+        QApplication::alert(this);
+        return;
+    }
+    if (isMinimized())
+        showNormal();
+    raise();
+    activateWindow();
+    if (confirmDiscard())
         openFile(path);
 }
 

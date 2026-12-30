@@ -110,7 +110,7 @@ QString TestRun::whenText(bool withZone) const
         return text;
     const int minutes = t.offsetFromUtc() / 60;
     return text + QStringLiteral(" (UTC%1%2:%3)")
-                      .arg(minutes < 0 ? u'-' : u'+')
+                      .arg(minutes < 0 ? QLatin1Char('-') : QLatin1Char('+'))
                       .arg(qAbs(minutes) / 60, 2, 10, QLatin1Char('0'))
                       .arg(qAbs(minutes) % 60, 2, 10, QLatin1Char('0'));
 }

@@ -40,6 +40,7 @@ public:
     ~MainWindow() override;
 
     bool openFile(const QString &path);
+    void openRequested(const QString &path); // by the desktop while running; offers to save first
     const Project &project() const { return m_project; }
 
 protected:

@@ -17,6 +17,7 @@
 #include <QToolButton>
 #include <QTest>
 #include <QTimer>
+#include <QMessageBox>
 #include <QTreeWidget>
 #include <functional>
 
@@ -321,6 +322,32 @@ private slots:
         QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, view->viewport()->rect().bottomRight() - QPoint(5, 5));
         press(&w, "Requirements");
         QCOMPARE(table(&w)->model()->rowCount(), 15);
+    }
+
+    void openRequestedByDesktop() // a double-clicked file on macOS
+    {
+        MainWindow w;
+        w.show();
+        QDialog dialog(&w);
+        dialog.setModal(true);
+        dialog.show();
+        w.openRequested(sampleFile());
+        QVERIFY(w.project().requirements.isEmpty()); // not while a dialog is open
+        dialog.close();
+        w.openRequested(sampleFile());
+        QVERIFY(!w.project().requirements.isEmpty());
+
+        const int count = w.project().requirements.size();
+        press(&w, "Requirements");
+        press(&w, "New requirement");
+        QCOMPARE(w.project().requirements.size(), count + 1);
+        QTimer::singleShot(0, [] {
+            auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+            QVERIFY(box);
+            box->button(QMessageBox::Cancel)->click();
+        });
+        w.openRequested(sampleFile());
+        QCOMPARE(w.project().requirements.size(), count + 1); // cancelled: the change is kept
     }
 
     void parentPickerExcludesCycles()

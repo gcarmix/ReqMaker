@@ -30,7 +30,7 @@ chmod +x ReqMaker-1.0.0-linux-x86_64
 ```
 
 Settings (recent files, window layout) are kept in `reqmaker.ini` beside the executable. If that folder is read-only,
-the user's configuration folder is used instead.
+the user's configuration folder is used instead, as it always is for the macOS application.
 
 ## Features
 
@@ -99,7 +99,29 @@ ctest --test-dir build
 ./build/reqmaker examples/water-purification-demo.rmp
 ```
 
-### Release executables
+### macOS
+
+ReqMaker for macOS is built from the same source. With [Homebrew](https://brew.sh):
+
+```sh
+xcode-select --install
+brew install cmake qt
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
+cmake --build build --parallel
+ctest --test-dir build
+open build/ReqMaker.app
+```
+
+That application needs the Qt of Homebrew. [`scripts/build-macos.sh`](scripts/build-macos.sh) uses Qt 6.4.3 from qt.io,
+the last series for these systems, to make a disk image with a self-contained application for macOS 10.15 or later on
+Intel and macOS 11 or later on Apple silicon. The [macOS workflow](.github/workflows/macos.yml) runs it on GitHub for
+every push to `main` and keeps the disk image as an artifact of the run.
+
+The application is not notarized by Apple, so macOS blocks a downloaded copy the first time. To allow it, open **System
+Settings > Privacy & Security** and click **Open Anyway**. Before macOS 13, this is in **System Preferences > Security &
+Privacy > General**.
+
+### Linux and Windows executables
 
 [`scripts/build-release.sh`](scripts/build-release.sh) uses Docker to build the self-contained executables listed under
 [Download](#download) and writes them to `dist/`. Add `linux` or `windows` to build only one.
@@ -140,7 +162,7 @@ missing items are removed with a warning.
 
 ## License
 
-Copyright © 2026 the ReqMaker authors.
+Copyright © 2026 Carmix.
 
 ReqMaker is free software under the [GNU General Public License, version 3](LICENSE). You may use, study, change and
 share it; if you distribute it, changed or not, you must do so under the same license and make the source code
@@ -148,7 +170,8 @@ available. It comes without any warranty. The projects and documents you create 
 not apply to them.
 
 ReqMaker uses [Qt 6](https://www.qt.io), copyright The Qt Company Ltd. and other contributors, under the GNU Lesser
-General Public License, version 3. The release executables contain an unmodified Qt 6.10.2 and the
+General Public License, version 3. The release executables contain an unmodified Qt 6.10.2 (6.4.3 for macOS) and the
 [third-party components](https://doc.qt.io/qt-6/licenses-used-in-qt.html) it includes. Its source code is available from
-[download.qt.io](https://download.qt.io/archive/qt/6.10/6.10.2/submodules/), and the files in [`docker`](docker) and
+download.qt.io ([6.10.2](https://download.qt.io/archive/qt/6.10/6.10.2/submodules/),
+[6.4.3](https://download.qt.io/archive/qt/6.4/6.4.3/submodules/)), and the files in [`docker`](docker) and
 [`scripts`](scripts) contain everything needed to rebuild the executables, also with a changed Qt.

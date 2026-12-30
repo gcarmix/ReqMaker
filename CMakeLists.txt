@@ -43,6 +43,11 @@ qt_add_resources(reqmaker icon PREFIX "/" BASE resources FILES resources/reqmake
 if(WIN32)
   configure_file(resources/reqmaker.rc.in reqmaker.rc @ONLY)
   target_sources(reqmaker PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/reqmaker.rc")
+elseif(APPLE)
+  target_sources(reqmaker PRIVATE resources/reqmaker.icns LICENSE)
+  set_source_files_properties(resources/reqmaker.icns LICENSE PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+  set_target_properties(reqmaker PROPERTIES OUTPUT_NAME ReqMaker MACOSX_BUNDLE TRUE
+    MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/resources/Info.plist.in")
 endif()
 
 # With a static Qt the result is one self-contained executable (see scripts/build-release.sh).
